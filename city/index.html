@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>A Walk in Como</title><meta name="description" content="沿科莫湖散步，探索真实地理数据上的三维城市。"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app">
+<header><div class="brand"><div class="brandmark"><span></span><span></span><span></span></div><div><strong>A WALK IN <i>COMO.</i></strong><small>LAKE COMO · LOMBARDIA</small></div></div><nav aria-label="探索模式"><button data-mode="aerial" class="active">◈ 鸟瞰</button><button data-mode="walk">◉ 漫步</button><button data-mode="tour">☷ 导览</button><button data-mode="ferry">≈ 游船</button><button data-mode="rail">⌁ 缆车</button></nav><div class="header-right"><button id="photo" title="保存3D画面" aria-label="拍照">◎</button><button id="full" title="全屏" aria-label="全屏">⛶</button></div></header>
+<main id="stage">
+<canvas id="world" aria-label="科莫城市三维探索" tabindex="0"></canvas>
+<div class="title-overlay"><div class="kicker"><span></span> ITALY · LOMBARDY</div><h1>Como,<br><em>slowly.</em></h1><p>沿湖而行，在城市中停留。</p></div>
+<aside class="panel locations" id="locations"><div class="panel-top"><div><small>PLACES TO EXPLORE</small><h2>漫游目的地</h2></div><button id="collapse" aria-label="折叠地点列表">−</button></div><div id="locationContent"><div class="place-list" id="placeList"></div><div class="route-actions"><button id="startTour" class="primary">沿湖自动导览</button><button id="jump" class="outline">前往所选地点</button></div></div></aside>
+<aside class="panel map-panel"><div class="panel-top"><div><small>LIVE MAP</small><h2>城市地图</h2></div><button id="collapseMap" aria-label="折叠地图">−</button></div><div id="mapContent"><canvas id="map" width="330" height="235" aria-label="实时城市地图，点击地标前往"></canvas><div class="map-info"><span id="mapMode">湖岸 · 老城区</span><span>N ↑</span></div></div></aside>
+<aside class="panel current-place"><div class="current-type" id="currentType">1927 · FOOTBALL</div><h2 id="currentName">Stadio Giuseppe Sinigaglia</h2><div id="currentZh">辛尼加利亚球场</div><p id="currentDesc"></p><div id="stadiumLink"><a href="../stadium/">打开完整球场体验</a></div></aside>
+<div id="worldLabels"></div>
+<div class="time-panel"><div class="panel-title" aria-label="场景时间">光照</div><button class="active" data-time="day" title="白天">☀</button><button data-time="sunset" title="日落">◐</button><button data-time="night" title="夜间">☾</button></div>
+<div class="session" id="session" hidden><div class="session-main"><div><strong id="routeName">湖岸导览</strong><small id="routeStatus">准备出发</small></div><button id="pause" aria-label="暂停或继续">Ⅱ</button><button id="endSession" aria-label="结束体验">×</button></div><div class="progress"><span id="progress"></span></div></div>
+<div class="bottom"><div class="hint" id="hint">拖动旋转 · 滚轮或双指缩放</div><div class="view-tools"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomIn" aria-label="放大">+</button><button id="home" aria-label="返回全景">⟳</button></div></div>
+<div class="walk-controls" id="walkControls" hidden><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
+<div class="toast" id="toast" hidden role="status"></div><div id="loading"><div class="loader"></div><h2>Arriving in Como...</h2><p>正在根据地图构建城市</p></div>
+</main>
+<footer><a class="switch" href="../">← 首页</a><a class="switch" href="../stadium/">进入球场 →</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a><button id="about">模型说明</button></footer>
+</div>
+<dialog id="aboutDialog"><button id="closeAbout" aria-label="关闭">×</button><small>ABOUT THIS EXPERIENCE</small><h2>科莫，慢慢走。</h2><p>城市道路、建筑占地、主要地标、湖岸及缆车线路来自 OpenStreetMap 数据（ODbL）。建筑造型、楼层高度、地形高程、车辆和植被为程序化近似；这不是实景扫描，也不是用于现实导航、购票或交通时刻查询的地图。</p><p>导览沿地图路网模拟；游船及缆车为虚拟观景过程，速度、班次和高程并非实时数据。</p><p>资料：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 署名与许可</a> · <a href="como-data.json" download>本页面使用的地理数据</a> · <a href="https://www.italia.it/en/lombardy/things-to-do/one-day-itinerary-on-lake-como-what-to-visit" target="_blank" rel="noopener">Italia.it 科莫湖岸导览</a></p></dialog>
+<script type="module" src="app.js"></script></body></html>

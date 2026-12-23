@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SINIGAGLIA | Virtual Stadium Experience</title>
+<meta name="description" content="探索科莫湖畔的辛尼加利亚球场。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="experience">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">S<span>／</span></div><div><div class="brand-name">SINIGAGLIA</div><div class="brand-sub">VIRTUAL STADIUM EXPERIENCE</div></div></div>
+    <nav class="mode-switch" aria-label="视角">
+      <button class="active" data-mode="orbit"><span>◈</span> 3D 探索</button>
+      <button data-mode="seat"><span>▥</span> 座位视角</button>
+      <button data-mode="walk"><span>♟</span> 自由漫游</button>
+    </nav>
+    <div class="top-actions"><button id="matchday" class="matchday-button" aria-pressed="false" title="切换比赛日氛围"><span class="match-icon">⚑</span><span>比赛日</span></button><button id="capture" class="icon-button capture-button" title="保存当前3D视角" aria-label="保存当前3D视角">◉</button><button id="fullscreen" class="icon-button" title="全屏" aria-label="全屏">⛶</button></div>
+  </header>
+  <main id="viewport">
+    <canvas id="world" tabindex="0" aria-label="辛尼加利亚球场三维交互模型"></canvas>
+    <div class="location-label"><span class="blue-line"></span><div><div class="eyebrow">COMO, ITALIA · 1927</div><h1>Stadio Giuseppe<br>Sinigaglia</h1><div class="loc-sub">2026/27 赛季 · 现实建筑复原</div></div></div>
+    <div id="loading"><div class="spinner"></div><p>正在构建湖畔球场…</p></div>
+    <aside class="panel left-panel" id="controlPanel">
+      <div class="panel-heading"><div><div class="eyebrow">EXPERIENCE</div><h2>球场探索</h2></div><button class="icon-button panel-toggle" id="panelToggle" aria-label="折叠选项">−</button></div>
+      <div id="panelContent">
+        <section><div class="section-label">视角 / VIEW</div><div class="view-buttons">
+          <button data-view="aerial" class="selected"><span>◈</span> 球场全景</button>
+          <button data-view="pitch"><span>▱</span> 球场中央</button>
+          <button data-view="lake"><span>≋</span> 湖岸视角</button>
+          <button data-view="entrance"><span>⌂</span> 主看台外部</button>
+        </div></section>
+        <section><div class="section-label">光照 / ATMOSPHERE</div><div class="segmented" aria-label="光照模式"><button class="selected" data-time="day">☀<small>白天</small></button><button data-time="sunset">◐<small>黄昏</small></button><button data-time="night">☾<small>夜间</small></button></div></section>
+        <section><div class="section-label">球场设置 / STADIUM</div><label class="toggle-row">高杆照明<input type="checkbox" id="lights"><span class="switch"></span></label><label class="toggle-row">看台名称<input type="checkbox" id="labels" checked><span class="switch"></span></label><label class="toggle-row">周边城市<input type="checkbox" id="city" checked><span class="switch"></span></label>
+        <label class="field-label" for="ledText">LED 广告牌</label><div class="led-input"><input id="ledText" type="text" maxlength="34" value="FORZA COMO" aria-label="LED文字"><button id="applyLed" aria-label="应用LED文字">应用</button></div></section>
+
+      </div>
+    </aside>
+    <aside class="panel map-panel">
+      <div class="map-heading"><div><div class="eyebrow">SECTOR MAP</div><h2>看台导览</h2></div><div class="map-actions"><span class="north">N ↑</span><button id="mapToggle" class="icon-button panel-toggle" aria-label="折叠看台导览">−</button></div></div><div id="mapBody">
+      <div class="mini-map" id="map"><div class="lake-strip">LAGO DI COMO</div><button class="zone north-stand" data-sector="distinti" title="Distinti">DISTINTI</button><button class="zone west-stand" data-sector="ovest" title="Curva Ovest">OVEST</button><div class="map-pitch"><div class="midline"></div><div class="circle"></div><div class="box-left"></div><div class="box-right"></div></div><button class="zone away-stand" data-sector="ospiti" title="Curva Ospiti">OSPITI</button><button class="zone east-stand" data-sector="est" title="Curva Est">EST</button><button class="zone south-stand" data-sector="coperta" title="Tribuna Coperta">TRIBUNA COPERTA</button><div id="mapDot"></div></div>
+      <div class="map-caption">点击看台体验座位视野</div>
+      <div class="seat-controls" id="seatControls" hidden><div id="sectorName">Tribuna Distinti</div><div id="sectorDetail" class="sector-detail"></div><label class="range-row">排 <strong id="rowValue">6</strong> <input id="row" type="range" min="1" max="16" value="6"></label><label class="range-row">位置 <strong id="seatValue">中部</strong><input id="seat" type="range" min="0" max="100" value="50"></label></div></div>
+    </aside>
+        <aside id="matchSettings" class="panel fan-panel" hidden><div class="panel-heading"><div><div class="eyebrow">FAN ZONE</div><h2>球迷助威</h2></div><button id="fanToggle" class="icon-button panel-toggle" aria-label="折叠球迷助威">−</button></div><section id="fanBody">
+        <label class="toggle-row">展示助威横幅<input type="checkbox" id="showBanner" checked><span class="switch"></span></label>
+        <label class="field-label" for="bannerText">横幅文案</label><div class="led-input"><input id="bannerText" type="text" maxlength="32" value="FORZA COMO 1907" aria-label="横幅文案"><button id="applyBanner">应用</button></div>
+        <div class="color-options" aria-label="横幅配色"><button data-banner-color="blue" class="color-chip selected" aria-label="蓝白" title="蓝白">蓝白</button><button data-banner-color="white" class="color-chip" aria-label="白蓝" title="白蓝">白蓝</button><button data-banner-color="light" class="color-chip" aria-label="湖蓝" title="湖蓝">湖蓝</button></div>
+        </section></aside>
+    <div id="labelsLayer"></div><div id="matchBadge" class="match-badge" hidden><span class="footer-dot"></span>MATCHDAY · 模拟氛围</div><div id="toast" role="status" hidden></div>
+    <div class="bottom-controls">
+      <div class="hint" id="hint">拖拽旋转 · 双指 / 滚轮缩放</div>
+      <div class="buttons"><button id="zoomOut" aria-label="缩小">−</button><button id="zoomIn" aria-label="放大">+</button><button id="reset" aria-label="复位视角">⟳</button></div>
+    </div>
+    <div class="walk-controls" id="walkControls" hidden><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
+    <div id="positionBadge" class="position-badge" hidden>球场中央</div>
+    <div class="model-note">非官方数字复原 · 建筑、地形及座位均为近似</div>
+  </main>
+  <footer><a class="switch" href="../">← 首页</a><a class="switch" href="../city/">漫游科莫 →</a><button id="about">模型说明</button></footer>
+</div>
+<dialog id="aboutDialog"><button id="closeAbout" class="dialog-close">×</button><div class="eyebrow">ABOUT THE MODEL</div><h2>真实球场，数字探索</h2><p>这是基于辛尼加利亚球场公开资料建立的非官方三维模型。采用 2026/27 赛季现实结构为参考：105 × 68 米球场、南侧历史主建筑、北侧 Distinti、东侧 Curva Est 与客队看台，以及 2026 年重建的西看台。西看台公开资料显示高度约 16 米、意甲赛事 4,550 座；整体建筑尺寸、地形、座位编号和视线仍为近似，不用于购票或精确视线验证。</p><p>参考：<a href="https://stadiumdb.com/stadiums/ita/stadio_giuseppe_sinigaglia" target="_blank" rel="noopener">StadiumDB 球场结构</a> · <a href="https://destinationcalcio.com/clubs/como-1907/como-stadium-guide-stadio-giuseppe-sinigaglia" target="_blank" rel="noopener">Destination Calcio</a> · <a href="https://archistadia.it/como-stadio-nuova-curva-ovest/" target="_blank" rel="noopener">2026 西看台重建</a> · <a href="https://www.lombardiabeniculturali.it/architetture/schede/CO180-00024/" target="_blank" rel="noopener">伦巴第建筑档案</a></p><p class="muted">比赛日模式、助威人数与横幅属于自由模拟，不代表真实比赛活动。3D 模型采用 Three.js 程序化建模。</p></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
